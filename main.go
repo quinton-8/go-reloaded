@@ -24,6 +24,8 @@ func main() {
 	upContent := functions.IsUp(binContent)
 	lowContent := functions.IsLow(upContent)
 	capContent := functions.IsCap(lowContent)
+	puncContent := functions.Punctuations(capContent)
+	sqContent := functions.SingleQuote(puncContent)
 
-	os.WriteFile(outputFile, []byte(capContent), 0644)
+	os.WriteFile(outputFile, []byte(sqContent), 0644)
 }
