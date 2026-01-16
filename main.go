@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	"os"
 	"go-reloaded/functions"
+	"os"
 )
 
 func main() {
@@ -26,6 +26,7 @@ func main() {
 	capContent := functions.IsCap(lowContent)
 	puncContent := functions.Punctuations(capContent)
 	sqContent := functions.SingleQuote(puncContent)
+	anContent := functions.An(sqContent)
 
-	os.WriteFile(outputFile, []byte(sqContent), 0644)
+	os.WriteFile(outputFile, []byte(anContent), 0644)
 }

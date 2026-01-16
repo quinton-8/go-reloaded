@@ -9,7 +9,7 @@ func Punctuations(content string) string {
 
 	inputRunes := []rune(content)
 
-    var result []rune
+	var result []rune
 
 	for i := 0; i < len(inputRunes); i++ {
 		char := inputRunes[i]
@@ -58,6 +58,23 @@ func SingleQuote(content string) string {
 		} else {
 			result = append(result, char)
 
+		}
+	}
+	return string(result)
+}
+
+func An(content string) string {
+	runes := []rune(content)
+	var result []rune
+
+	for i := 0; i < len(runes); i++ {
+		if i+2 <= len(runes) {
+			if (content[i] == 'A' || content[i] == 'a') && content[i-1] == ' ' && content[i+1] == ' ' && (content[i+2] == 'a' || content[i+2] == 'e' || content[i+2] == 'i' || content[i+2] == 'o' || content[i+2] == 'u' || content[i+2] == 'h' || content[i+2] == 'A' || content[i+2] == 'E' || content[i+2] == 'I' || content[i+2] == 'O' || content[i+2] == 'U' || content[i+2] == 'H') {
+				result = append(result, rune(content[i]))
+				result = append(result, 'n')
+			} else {
+				result = append(result, rune(content[i]))
+			}
 		}
 	}
 	return string(result)
