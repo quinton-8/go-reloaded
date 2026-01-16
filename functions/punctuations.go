@@ -50,7 +50,7 @@ func SingleQuote(content string) string {
 					i++
 				}
 			} else {
-				for len(result) > 0 && inputRunes[len(result)-1] == ' ' {
+				for len(result) > 0 && result[len(result)-1] == ' ' {
 					result = result[:len(result)-1]
 				}
 				result = append(result, char)
