@@ -68,13 +68,34 @@ func An(content string) string {
 	var result []rune
 
 	for i := 0; i < len(runes); i++ {
-		if i+2 <= len(runes) {
-			if (content[i] == 'A' || content[i] == 'a') && content[i-1] == ' ' && content[i+1] == ' ' && (content[i+2] == 'a' || content[i+2] == 'e' || content[i+2] == 'i' || content[i+2] == 'o' || content[i+2] == 'u' || content[i+2] == 'h' || content[i+2] == 'A' || content[i+2] == 'E' || content[i+2] == 'I' || content[i+2] == 'O' || content[i+2] == 'U' || content[i+2] == 'H') {
-				result = append(result, rune(content[i]))
-				result = append(result, 'n')
+		cnt := runes[i]
+
+		if cnt == 'A' || cnt == 'a' {
+			if i > 0 && i+2 < len(runes) && runes[i-1] == ' ' && runes[i+1] == ' ' {
+				nextChar := runes[i+2]
+				if nextChar == 'A' || nextChar == 'E' || nextChar == 'I' || nextChar == 'O' || nextChar == 'U' || nextChar == 'H' ||
+				   nextChar == 'a' || nextChar == 'e' || nextChar == 'i' || nextChar == 'o' || nextChar == 'u' || nextChar == 'h' {
+					
+					result = append(result, cnt)
+					result = append(result, 'n')
+				} else {
+					result = append(result, cnt)
+				}
+			} else if i == 0 && i+2 < len(runes) && runes[i+1] == ' ' {
+				nextChar := runes[i+2]
+				if nextChar == 'A' || nextChar == 'E' || nextChar == 'I' || nextChar == 'O' || nextChar == 'U' || nextChar == 'H' ||
+				   nextChar == 'a' || nextChar == 'e' || nextChar == 'i' || nextChar == 'o' || nextChar == 'u' || nextChar == 'h' {
+					
+					result = append(result, cnt)
+					result = append(result, 'n')
+				} else {
+					result = append(result, cnt)
+				}
 			} else {
-				result = append(result, rune(content[i]))
+				result = append(result, cnt)
 			}
+		} else {
+			result = append(result, cnt)
 		}
 	}
 	return string(result)
